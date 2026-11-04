@@ -15,7 +15,7 @@ public class Cars {
 
     @ManyToOne(optional = false)
     @JoinColumn(name = "owner_id", nullable = false)
-    private Cars owner;
+    private User owner;
 
     public Long getId() {
         return id;
@@ -24,6 +24,8 @@ public class Cars {
     public void setId(Long id) {
         this.id = id;
     }
+
+
 
     @Column(name = "license_plate")
     private String licensePlate;
@@ -36,25 +38,18 @@ public class Cars {
         this.licensePlate = licensePlate;
     }
 
-    @OneToMany(mappedBy = "owner", orphanRemoval = true)
-    private List<Cars> cars = new ArrayList<>();
 
     @Column(name = "parking_spot")
     private String parkingSpot;
 
-    public List<Cars> getCars() {
-        return cars;
-    }
 
-    public void setCars(List<Cars> cars) {
-        this.cars = cars;
-    }
 
-    public Cars getOwner() {
+
+    public User getOwner() {
         return owner;
     }
 
-    public void setOwner(Cars owner) {
+    public void setOwner(User owner) {
         this.owner = owner;
     }
 
