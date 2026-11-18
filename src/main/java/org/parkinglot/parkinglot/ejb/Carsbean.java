@@ -6,10 +6,13 @@ import jakarta.ejb.Stateless;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import jakarta.persistence.TypedQuery;
+import jdk.internal.org.jline.utils.Log;
 import org.parkinglot.parkinglot.common.CarDto;
 import org.parkinglot.parkinglot.entities.Cars;
+import org.parkinglot.parkinglot.entities.User;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
 import java.util.logging.Logger;
 
@@ -39,5 +42,47 @@ public List<CarDto> findAllCars(){
         throw new EJBException(ex);
     }
 
+}
+public CarDto findById(Long id){
+    LOG.info("findById");
+    try{
+        Cars car=entityManager.find(Cars.class, id);
+        return new CarDto(car.getId(), car.getLicensePlate(), car.getParkingSpot(), car.getOwner().getUsername());
+
+    }
+    catch (Exception ex) {throw new EJBException(ex);}
+}
+public void updateCar(Long carId,String licensePlate,String parkingSpot,Long userId){
+    LOG.info("updateCar");
+
+    Cars car=entityManager.find(Cars.class,carId);
+    car.setLicensePlate(licensePlate);
+    car.setParkingSpot(parkingSpot);
+
+    //remove this car from the old owner
+    User oldUser=car.getOwner();
+    oldUser.getCars().remove(car);
+
+    //add the car to its new owner
+    User user=entityManager.find(User.class,userId);
+    user.getCars().add(car);
+    car.setOwner(user);
+}
+public void createCar(String licensePlate,String parkingSpot,Long userId){
+    LOG.info("createCar");
+    Cars car=new Cars();
+    car.setLicensePlate(licensePlate);
+    car.setParkingSpot(parkingSpot);
+    User user=entityManager.find(User.class,userId);
+user.getCars().add(car);
+car.setOwner(user);
+entityManager.persist(car);
+}
+public void deleteCarsByIds(Collection<Long> carIds){
+    Log.info("deleteCarsByIds");
+    for(Long carId:carIds){
+        Cars car=entityManager.find(Cars.class,carId);
+        entityManager.remove(car);
+    }
 }
 }
