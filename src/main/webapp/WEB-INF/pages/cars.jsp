@@ -27,16 +27,24 @@
             </div>
             <div class="col">
                 ${car.ownerName}
+            </div>
+            <div class="col">
+                <img src="${pageContext.request.contextPath}/CarPhotos?id=${car.id}" width="300" />
+            </div>
+
                     <c:if test="${pageContext.request.isUserInRole('WRITE_CARS')}">
+
+                        <div class="col">
+                            <a class="btn btn-secondary" href="${pageContext.request.contextPath}/AddCarPhoto?id=${car.id}">Add Car Photo</a>
+                        </div>
 <div class="col">
     <a class="btn btn-secondary" href="${pageContext.request.contextPath}/EditCar?id=${car.id}">Edit Car</a>
 </div>
                 </c:if>
             </div>
 
-    </div>
            </c:forEach>
-    </div>
+        </div>
     </form>
     <h5>Free parking spots: ${numberOfFreeParkingSpots}</h5>
 </t:pageTemplate>

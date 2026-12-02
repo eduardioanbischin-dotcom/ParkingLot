@@ -8,6 +8,8 @@ import jakarta.persistence.PersistenceContext;
 import jakarta.persistence.TypedQuery;
 import jdk.internal.org.jline.utils.Log;
 import org.parkinglot.parkinglot.common.CarDto;
+import org.parkinglot.parkinglot.common.CarPhotoDto;
+import org.parkinglot.parkinglot.entities.CarPhoto;
 import org.parkinglot.parkinglot.entities.Cars;
 import org.parkinglot.parkinglot.entities.User;
 
@@ -79,10 +81,36 @@ car.setOwner(user);
 entityManager.persist(car);
 }
 public void deleteCarsByIds(Collection<Long> carIds){
-    Log.info("deleteCarsByIds");
+    LOG.info("deleteCarsByIds");
     for(Long carId:carIds){
         Cars car=entityManager.find(Cars.class,carId);
         entityManager.remove(car);
     }
 }
+    public void addPhotoToCar(Long carId, String filename, String fileType, byte[] fileContent) {
+        LOG.info("addPhotoToCar");
+        CarPhoto photo = new CarPhoto();
+        photo.setFilename(filename);
+        photo.setFileType(fileType);
+        photo.setFileContent(fileContent);
+        Cars car = entityManager.find(Cars.class, carId);
+        if (car.getPhoto() != null) {
+            entityManager.remove(car.getPhoto());
+        }
+        car.setPhoto(photo);
+        photo.setCar(car);
+        entityManager.persist(photo);
+    }
+    public CarPhotoDto findPhotoByCarId(Integer carId) {
+        List<CarPhoto> photos = entityManager
+                .createQuery("SELECT p FROM CarPhoto p where p.car.id = :id", CarPhoto.class)
+                .setParameter("id", carId)
+                .getResultList();
+        if (photos.isEmpty()) {
+            return null;
+        }
+        CarPhoto photo = photos.get(0); // the first element
+        return new CarPhotoDto(photo.getId(), photo.getFilename(), photo.getFileType(),
+                photo.getFileContent());
+    }
 }
