@@ -9,16 +9,16 @@
         <div class="row">
             <div class="col-md-6 mb-3">
                 <label for="username" class="form-label">Username</label>
-                <input type="text" class="form-control" id="username" name="username" required>
+                <input type="text" class="form-control" id="username" name="username" min="3" maxlength="100" required>
                 <div class="invalid-feedback">
-                    Username is required.
+                    Username is required and between 3 and 100 letters long.
                 </div>
 
 
                 <label for="email" class="form-label">Email</label>
-                <input type="text" class="form-control" id="email" name="email" required>
+                <input type="text" class="form-control" id="email" name="email" minlength="3" maxlength="100" required>
                 <div class="invalid-feedback">
-                    Email is required.
+                    Email is required and between 3 and 100 letters long.
                 </div>
 
 

@@ -1,4 +1,4 @@
-package org.parkinglot.parkinglot.servlets;
+package org.parkinglot.parkinglot.servlets.cars;
 
 import jakarta.inject.Inject;
 import jakarta.servlet.ServletException;
@@ -16,27 +16,34 @@ import org.parkinglot.parkinglot.ejb.Userbean;
 import java.io.IOException;
 import java.util.List;
 @ServletSecurity(value = @HttpConstraint(rolesAllowed = {"WRITE_CARS"}))
-@WebServlet(name="AddCar", value="/AddCar")
-public class AddCar extends HttpServlet {
+@WebServlet(name="EditCar",value="/EditCar")
+public class EditCar extends HttpServlet {
+
     @Inject
     Userbean userbean;
+
     @Inject
-Carsbean carsbean;
+    Carsbean carsbean;
+
     @Override
-    protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-      List<UserDto> users=userbean.findAllUsers();
-      request.setAttribute("users",users);
-        request.getRequestDispatcher("/WEB-INF/pages/addCar.jsp").forward(request, response);
+    protected  void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+        List<UserDto> users=userbean.findAllUsers();
+        request.setAttribute("users",users);
 
+        Long carId=Long.parseLong(request.getParameter("id"));
+        CarDto car=carsbean.findById(carId);
+        request.setAttribute("car",car);
 
+        request.getRequestDispatcher("/WEB-INF/pages/cars/editCar.jsp").forward(request,response);
     }
-
     @Override
-    protected void doPost(HttpServletRequest request, HttpServletResponse response) throws
-            ServletException, IOException {String licensePlate=request.getParameter("license_plate");
+    protected  void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+        String licensePlate=request.getParameter("license_plate");
         String parkingSpot=request.getParameter("parking_spot");
         Long userId=Long.parseLong(request.getParameter("owner_id"));
-        carsbean.createCar(licensePlate,parkingSpot,userId);
+        Long carId=Long.parseLong(request.getParameter("car_id"));
+
+        carsbean.updateCar(carId,licensePlate,parkingSpot,userId);
         response.sendRedirect(request.getContextPath()+"/Cars");
     }
 }

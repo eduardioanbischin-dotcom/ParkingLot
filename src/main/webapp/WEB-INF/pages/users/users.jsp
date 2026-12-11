@@ -7,13 +7,16 @@
 
     <c:if test="${pageContext.request.isUserInRole('WRITE_USERS')}">
     <a class=" btn btn-primary btn-lg" href="${pageContext.request.contextPath}/AddUser">Add User</a>
+    </c:if>
+        <c:if test="${pageContext.request.isUserInRole('INVOICES')}">
+
         <button class="btn btn-secondary btn-lg" type="submit">Invoice</button>
 
 </c:if>
     <div class="container text-center">
         <c:forEach var="user" items="${users}">
         <div class="row">
-                <c:if test="${pageContext.request.isUserInRole('WRITE_USERS')}">
+                <c:if test="${pageContext.request.isUserInRole('INVOICES')}">
 
                     <div class="col">
                         <input type="checkbox" name="user_ids" value="${user.id}"/>
@@ -21,7 +24,11 @@
                 </c:if>
             <div class="col">${user.username}</div>
             <div class="col">${user.email}</div>
-
+            <c:if test="${pageContext.request.isUserInRole('WRITE_USERS')}">
+                <div class="col">
+                    <a class="btn btn-secondary" href="${pageContext.request.contextPath}/EditUser?id=${user.id}">Edit User</a>
+                </div>
+            </c:if>
 
         </div>
         </c:forEach>

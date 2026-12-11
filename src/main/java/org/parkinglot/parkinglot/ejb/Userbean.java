@@ -6,12 +6,9 @@ import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import jakarta.persistence.TypedQuery;
-import org.parkinglot.parkinglot.common.CarDto;
 import org.parkinglot.parkinglot.common.UserDto;
-import org.parkinglot.parkinglot.entities.Cars;
 import org.parkinglot.parkinglot.entities.User;
 import org.parkinglot.parkinglot.entities.Usergroup;
-import org.parkinglot.parkinglot.servlets.Users;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -23,7 +20,6 @@ public class Userbean {
 
     @Inject
     Passwordbean passwordbean;
-
     @PersistenceContext
     EntityManager entityManager;
 
@@ -72,5 +68,23 @@ public class Userbean {
     public Collection<String> findUsernamesByUserIds(Collection<Long> userIds){
     List<String> usernames=entityManager.createQuery("SELECT u.username FROM User u WHERE u.id IN :userIds",String.class).setParameter("userIds",userIds).getResultList();
     return usernames;
+    }
+    public UserDto findById(Long userId) {
+        User user = entityManager.find(User.class, userId);
+        if (user == null) {
+            return null;
+        }
+        return new UserDto(user.getId(), user.getUsername(), user.getEmail(),user.getPassword());
+    }
+
+    public void updateUser(Long userId, String username, String email, String password) {
+        LOG.info("updateUser");
+        User user = entityManager.find(User.class, userId);
+        user.setUsername(username);
+        user.setEmail(email);
+
+        if (password != null && !password.trim().isEmpty()) {
+            user.setPassword(passwordbean.convertToSha256(password));
+        }
     }
 }

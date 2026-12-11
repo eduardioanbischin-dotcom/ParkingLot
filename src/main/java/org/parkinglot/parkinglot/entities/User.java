@@ -1,6 +1,8 @@
 package org.parkinglot.parkinglot.entities;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.Size;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -12,9 +14,12 @@ public class User {
     @GeneratedValue(strategy = GenerationType.SEQUENCE)
     @Column(name = "id", nullable = false)
     private Long id;
-
-    @Column(name = "username")
+    @Basic
+    @Size(min = 3, max = 100)
+    @Column(name = "username",unique = true,nullable = false,length = 100 )
     private String username;
+    @Email
+    @Column(name="email",unique = true,nullable = false,length = 100 )
 private String email;
 private String password;
     @OneToMany(mappedBy = "owner", orphanRemoval = true)
@@ -26,6 +31,7 @@ private String password;
     public void setCars(List<Cars> cars) {
         this.cars = cars;
     }
+
 
     public String getUsername() {
         return username;

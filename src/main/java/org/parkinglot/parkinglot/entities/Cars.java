@@ -1,6 +1,7 @@
 package org.parkinglot.parkinglot.entities;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Size;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -16,7 +17,7 @@ public class Cars {
     @ManyToOne(optional = false)
     @JoinColumn(name = "owner_id", nullable = false)
     private User owner;
-
+    @OneToOne(mappedBy = "car",cascade = CascadeType.ALL,fetch=FetchType.LAZY)
     private CarPhoto photo;
 
     public Long getId() {
@@ -27,7 +28,7 @@ public class Cars {
         this.id = id;
     }
 
-@OneToOne(mappedBy = "car",cascade = CascadeType.ALL,fetch=FetchType.LAZY)
+
     public CarPhoto getPhoto() {
         return photo;
     }
@@ -36,7 +37,8 @@ public class Cars {
         this.photo = photo;
     }
 
-    @Column(name = "license_plate")
+    @Size(min = 3, max = 100)
+    @Column(name = "license_plate",unique = true,nullable = false,length = 100 )
     private String licensePlate;
 
     public String getLicensePlate() {
@@ -47,8 +49,8 @@ public class Cars {
         this.licensePlate = licensePlate;
     }
 
-
-    @Column(name = "parking_spot")
+@Size(min = 3, max = 100)
+    @Column(name = "parking_spot",unique = true,nullable = false,length = 100 )
     private String parkingSpot;
 
 

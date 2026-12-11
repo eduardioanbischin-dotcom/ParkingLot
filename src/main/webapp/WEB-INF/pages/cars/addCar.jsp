@@ -9,16 +9,16 @@
         <div class="row">
             <div class="col-md-6 mb-3">
                 <label for="license_plate" class="form-label">License Plate</label>
-                <input type="text" class="form-control" id="license_plate" name="license_plate" required>
+                <input type="text" class="form-control" id="license_plate" name="license_plate" minlength="3" maxlength="100" required>
                 <div class="invalid-feedback">
-                    License Plate is required.
+                    License Plate is required and between 3 and 100 characters long.
                 </div>
 
 
                 <label for="parking_spot" class="form-label">Parking spot</label>
-                <input type="text" class="form-control" id="parking_spot" name="parking_spot" required>
+                <input type="text" class="form-control" id="parking_spot" name="parking_spot" minlength="3" maxlength="100" required>
                 <div class="invalid-feedback">
-                    Parking spot is required.
+                    Parking spot is required and between 3 and 100 characters long.
                 </div>
 
 
